@@ -37,6 +37,8 @@ def xem_lop():
         print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
     return tong_hoc_phi
 
+
+
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
     obj_cu = _tim_lop(lop_cu)
     obj_moi = _tim_lop(lop_moi)
@@ -53,6 +55,8 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     if len(obj_moi["ds_sv"]) >= obj_moi["si_so"] or ma_sv in obj_moi["ds_sv"]:
         return False
 
-    return False
+    obj_cu["ds_sv"].remove(ma_sv)
+    obj_moi["ds_sv"].append(ma_sv)
+    return True
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
