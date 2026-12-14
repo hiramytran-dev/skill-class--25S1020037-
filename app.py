@@ -16,10 +16,26 @@ def dang_ky(ma_lop, ma_sv):
     if item is None:
         return False
 
+    if len(item["ds_sv"]) >= item["si_so"]:
+        return False
+
+    if ma_sv in item["ds_sv"]:
+        return False
+
     item["ds_sv"].append(ma_sv)
     return True
 def xem_lop():
-  pass
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+        print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
+    return 0
+def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+        tong_hoc_phi += so_sv * HOC_PHI
+        print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
+    return tong_hoc_phi
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
   pass
 if __name__ == "__main__":
