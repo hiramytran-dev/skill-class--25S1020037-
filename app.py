@@ -36,7 +36,23 @@ def xem_lop():
         tong_hoc_phi += so_sv * HOC_PHI
         print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
     return tong_hoc_phi
+
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-  pass
+    obj_cu = _tim_lop(lop_cu)
+    obj_moi = _tim_lop(lop_moi)
+
+    # Một trong hai lớp không tồn tại
+    if obj_cu is None or obj_moi is None:
+        return False
+
+    # Sinh viên không có trong lớp cũ
+    if ma_sv not in obj_cu["ds_sv"]:
+        return False
+
+    # Lớp mới đã đủ sĩ số hoặc sinh viên đã có trong lớp mới
+    if len(obj_moi["ds_sv"]) >= obj_moi["si_so"] or ma_sv in obj_moi["ds_sv"]:
+        return False
+
+    return False
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
