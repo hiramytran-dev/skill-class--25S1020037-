@@ -4,8 +4,20 @@ lop = [
  {"ma": "L02", "ten": "Tiếng Anh giao tiếp", "si_so": 3, "ds_sv": []},
  {"ma": "L03", "ten": "Thiết kế đồ họa", "si_so": 2, "ds_sv": []},
 ]
+def _tim_lop(ma_lop):
+    for item in lop:
+        if item["ma"] == ma_lop:
+            return item
+    return None
+
+
 def dang_ky(ma_lop, ma_sv):
-  pass
+    item = _tim_lop(ma_lop)
+    if item is None:
+        return False
+
+    item["ds_sv"].append(ma_sv)
+    return True
 def xem_lop():
   pass
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
