@@ -29,6 +29,13 @@ def xem_lop():
         so_sv = len(item["ds_sv"])
         print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
     return 0
+def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+        tong_hoc_phi += so_sv * HOC_PHI
+        print(f"{item['ma']} - {item['ten']} | Đã đăng ký: {so_sv}/{item['si_so']}")
+    return tong_hoc_phi
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
   pass
 if __name__ == "__main__":
